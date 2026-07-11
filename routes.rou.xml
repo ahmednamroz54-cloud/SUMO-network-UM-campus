@@ -1,0 +1,24 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    
+    <!-- 1. VEHICLE TYPE DEFINITIONS -->
+    <!-- Passenger Car (Standard) -->
+    <vType id="car" vClass="passenger" length="4.5" width="1.8" maxSpeed="33.33" color="white" accel="2.6" decel="4.5"/>
+    
+    <!-- Motorcycle -->
+    <vType id="motorcycle" vClass="motorcycle" length="2.0" width="0.8" maxSpeed="27.78" color="red" accel="4.0" decel="6.0" latAlignment="arbitrary"/>
+    
+    <!-- E-Bike -->
+    <vType id="ebike" vClass="bicycle" length="1.6" width="0.6" maxSpeed="7.0" color="green" accel="1.5" decel="3.0" latAlignment="right"/>
+    
+    <!-- Electric Scooter (E-Scooter) -->
+    <vType id="scooter" vClass="moped" length="1.2" width="0.5" maxSpeed="5.5" color="yellow" accel="1.2" decel="2.5" latAlignment="right"/>
+
+    <!-- 2. TRAFFIC FLOWS -->
+    <!-- The attributes 'from' and 'to' tell SUMO which edges to spawn vehicles on. -->
+    <!-- Note: Replace the edge IDs with actual edge IDs from your map, or leave them out if using a random generation script. -->
+    <flow id="flow_cars" type="car" begin="0" end="1000" vehsPerHour="200" departLane="best"/>
+    <flow id="flow_motos" type="motorcycle" begin="0" end="1000" vehsPerHour="150" departLane="best"/>
+    <flow id="flow_ebikes" type="ebike" begin="0" end="1000" vehsPerHour="80" departLane="best"/>
+    <flow id="flow_scooters" type="scooter" begin="0" end="1000" vehsPerHour="50" departLane="best"/>
+
+</routes>
